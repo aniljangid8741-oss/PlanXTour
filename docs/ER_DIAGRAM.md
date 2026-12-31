@@ -1,6 +1,6 @@
 # PlanXTour — Entity Relationship (ER) Diagram
 
-All 20 normalized PostgreSQL tables are defined in [schema.sql](../database/schema.sql) and mapped 1:1 to JPA entities under `src/main/java/com/planxtour/entity/`.
+All 20 normalized MySQL tables are defined in [schema.sql](../database/schema.sql) and mapped 1:1 to JPA entities under `src/main/java/com/planxtour/entity/`.
 
 ```mermaid
 erDiagram

@@ -93,7 +93,7 @@ Open **http://localhost:8080** in your browser.
 planxtour/
 ├── pom.xml
 ├── database/
-│   ├── schema.sql                # Normalized PostgreSQL DDL (20 tables)
+│   ├── schema.sql                # Normalized MySQL DDL (20 tables)
 │   └── seed_data.sql             # Exported SQL seed dataset
 ├── docs/
 │   ├── API_DOCUMENTATION.md      # Complete REST API reference

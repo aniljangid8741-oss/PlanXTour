@@ -2,7 +2,7 @@
 
 ## 1. Automated Integration Test Suite
 
-Run the full Spring Boot + MockMvc integration test suite (uses H2 in PostgreSQL compatibility mode so it works identically on machines with or without a live PostgreSQL instance):
+Run the full Spring Boot + MockMvc integration test suite (uses H2 in MySQL compatibility mode so it works identically on machines with or without a live MySQL instance):
 
 ```bash
 mvn test

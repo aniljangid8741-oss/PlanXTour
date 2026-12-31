@@ -8,7 +8,7 @@ A free, open-source, offline-capable full-stack web application built for Indian
 Travelers visiting Indian destinations often rely on fragmented paid booking portals, expensive API-backed planners, or unverified local contacts. College students and budget travelers need a single, transparent, zero-commission platform to explore destinations, estimate costs, construct editable itineraries, split group expenses, and coordinate safely with knowledgeable local guides without forced online payment processing.
 
 ## 3. Objectives
-- Maintain a clean, locally stored PostgreSQL catalog covering all 28 Indian states and 8 UTs with accurate coordinates and daily budget averages.
+- Maintain a clean, locally stored MySQL catalog covering all 28 Indian states and 8 UTs with accurate coordinates and daily budget averages.
 - Provide deterministic, AI-free day-wise itinerary generation with manual editing and downloadable PDF export.
 - Ensure guide quality via mandatory destination-specific certification quizzes (10–15 questions, ≥80% pass score) and administrator identity verification.
 - Guarantee booking integrity via date availability checking, atomic double-booking prevention, dual-party completion confirmation, and post-completion review gating.
@@ -20,7 +20,7 @@ PlanXTour follows a clean layered **Spring Boot MVC / REST Architecture**:
 - **Security Layer**: Spring Security 6, BCrypt (cost 10) password hashing, HttpOnly `SameSite=Lax` sessions, role-based access control, and isolated private file storage for identity documents.
 - **Controller Layer**: Dedicated REST controllers (`Auth`, `Public`, `Tourist`, `Guide`, `Admin`, `Common`).
 - **Service Layer**: Transactional business logic (`BookingService`, `QuizService`, `BudgetAndItineraryService`, `FileStorageService`, `GuideMapperService`).
-- **Data Access Layer**: 20 Spring Data JPA repositories backed by Hibernate and PostgreSQL 16 (3NF normalized schema).
+- **Data Access Layer**: 20 Spring Data JPA repositories backed by Hibernate and MySQL 16 (3NF normalized schema).
 
 ## 5. Key Algorithms & Workflows
 1. **Double-Booking Prevention**: Before saving or accepting a booking, `BookingRepository.hasOverlappingAcceptedBooking(...)` checks `start_date <= :endDate AND end_date >= :startDate` against `ACCEPTED` bookings, returning HTTP `409 Conflict` on overlap.

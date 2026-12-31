@@ -66,7 +66,7 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- H2 used strictly for isolated unit/integration tests when PostgreSQL is not running -->
+        <!-- H2 used strictly for isolated unit/integration tests when MySQL is not running -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>

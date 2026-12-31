@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PlanXTour — Smart travel planning and local guide booking across all 28 Indian States and 8 Union Territories.">
+  <title>PlanXTour — Smart Travel Planning &amp; Local Guide Booking</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c4c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='19' font-weight='bold' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#home" onclick="event.preventDefault(); PXT.go('home');">
+        <span class="brand-mark">P</span>
+        <span>PlanXTour<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <button class="nav-link" data-view="home" onclick="PXT.go('home')">Home</button>
+        <button class="nav-link" data-view="destinations" onclick="PXT.go('destinations')">Destinations</button>
+        <button class="nav-link" data-view="attractions" onclick="PXT.go('attractions')">Attractions</button>
+        <button class="nav-link" data-view="guides" onclick="PXT.go('guides')">Find Guides</button>
+        <button class="nav-link" data-view="map" onclick="PXT.go('map')">Map</button>
+        <button class="nav-link" data-view="budget" onclick="PXT.go('budget')">Budget</button>
+        <span id="portal-nav-link"></span>
+      </nav>
+
+      <div class="flex">
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="mobile-toggle" aria-label="Toggle Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" role="main">
+    <div class="container section"><p class="muted">Loading PlanXTour…</p></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <h4>PlanXTour</h4>
+          <p>Discover destinations, plan day-wise itineraries, estimate trip budgets, and connect directly with verified local guides across all 28 Indian states and 8 Union Territories.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="#destinations" onclick="event.preventDefault(); PXT.go('destinations')">Destinations</a>
+            <a href="#attractions" onclick="event.preventDefault(); PXT.go('attractions')">Attractions</a>
+            <a href="#guides" onclick="event.preventDefault(); PXT.go('guides')">Find Local Guides</a>
+            <a href="#map" onclick="event.preventDefault(); PXT.go('map')">Interactive Map</a>
+            <a href="#budget" onclick="event.preventDefault(); PXT.go('budget')">Budget Calculator</a>
+          </div>
+        </div>
+        <div>
+          <h4>Direct &amp; Transparent</h4>
+          <p>Plan your trips with clear budget estimates, direct guide contact after booking acceptance, and zero booking fees or hidden commissions.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PlanXTour. All rights reserved.</span>
+        <span>Map data &copy; OpenStreetMap contributors</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-container"></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/public.js"></script>
+  <script src="/js/tourist.js"></script>
+  <script src="/js/guide.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
